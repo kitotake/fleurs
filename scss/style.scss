@@ -1,0 +1,89 @@
+// scss/style.scss
+
+// 1. Base
+@use 'base/variables' as *;
+@use 'base/mixins' as *;
+
+// 2. Layout
+@use 'layout/header';
+@use 'layout/footer';
+@use 'layout/home';
+@use 'layout/responsive';
+
+// 3. Components
+@use 'components/components';
+
+scss/
+├── base/
+│   ├── variables.scss
+│   ├── mixins.scss
+│   └── base.scss
+├── layout/
+│   ├── header.scss
+│   ├── footer.scss
+│   ├── home.scss
+│   └── responsive.scss
+├── components/
+│   ├── buttons.scss
+│   ├── forms.scss
+│   ├── cards.scss
+│   └── modals.scss
+├── pages/
+│   ├── auth.scss
+│   └── dashboard.scss
+├── utilities/
+│   ├── animations.scss
+│   └── helpers.scss
+└── main.scss  ← Ton point d’entrée (compilé vers CSS)
+
+
+// Remove the commented imports:
+// @import 'components';
+// @import 'header';
+// @import 'home';
+// @import 'footer';
+// @import 'responsive';
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: $font-body;
+  font-size: 16px;
+  line-height: 1.6;
+  color: $text-color;
+  background-color: #fff;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: $transition;
+  
+  &:hover {
+    color: $accent-color;
+  }
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
